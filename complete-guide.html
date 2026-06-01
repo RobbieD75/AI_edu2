@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete AI Systems Learning Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { 
+            font-family: 'Courier Prime', monospace; 
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e8eef5;
+            padding: 16px;
+            line-height: 1.6;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { 
+            text-align: center; 
+            margin-bottom: 24px; 
+            padding: 24px 16px; 
+            border-bottom: 3px solid #4a9eff;
+            background: rgba(74, 158, 255, 0.05);
+            border-radius: 4px;
+        }
+        .header h1 { 
+            font-size: 28px; 
+            margin-bottom: 8px; 
+            color: #4a9eff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .header p { 
+            font-size: 13px; 
+            color: #a8b5cc;
+            margin-bottom: 12px;
+        }
+        .toc {
+            background: #141829;
+            border: 2px solid #4a9eff;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+        }
+        .toc-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #4a9eff;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .toc-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .toc-item {
+            background: rgba(74, 158, 255, 0.1);
+            border: 1px solid #4a9eff;
+            padding: 8px 12px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #4a9eff;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .toc-item:hover {
+            background: rgba(74, 158, 255, 0.2);
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+        .sections { position: relative; }
+        .section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4a9eff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #4a9eff;
+        }
+        .card {
+            background: #141829;
+            border: 2px solid #4a9eff;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .card.success { border-color: #2ecc71; }
+        .card.warning { border-color: #f39c12; }
+        .card.danger { border-color: #e74c3c; }
+        .card-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #4a9eff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .card.success .card-title { color: #2ecc71; }
+        .card.warning .card-title { color: #f39c12; }
+        .card.danger .card-title { color: #e74c3c; }
+        .card-content {
+            font-size: 13px;
+            color: #e8eef5;
+            line-height: 1.6;
+        }
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #4a9eff;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 11px;
+            font-family: monospace;
+            color: #4a9eff;
+            border-radius: 2px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .key-point {
+            background: rgba(74, 158, 255, 0.1);
+            border-left: 3px solid #4a9eff;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 12px;
+            border-radius: 2px;
+        }
+        .subsection-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #4a9eff;
+            margin-top: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        strong { color: #4a9eff; }
+        .highlight { background: rgba(46, 204, 113, 0.15); padding: 2px 4px; color: #2ecc71; }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #4a9eff;
+            font-size: 12px;
+            color: #a8b5cc;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4a9eff;
+            color: #0a0e27;
+            padding: 10px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            transition: all 0.2s;
+        }
+        .back-to-top:hover {
+            background: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Complete AI Systems Learning Guide</h1>
+            <p>Everything you need to build production AI systems</p>
+            <p style="font-size: 11px; color: #2ecc71;">Simple explanations. Real patterns. Moving you forward in the industry.</p>
+        </div>
+
+        <div class="toc">
+            <div class="toc-title">Jump To Section</div>
+            <div class="toc-list">
+                <div class="toc-item" onclick="showSection('intro')">Introduction</div>
+                <div class="toc-item" onclick="showSection('prerequisites')">Prerequisites</div>
+                <div class="toc-item" onclick="showSection('ai-arch')">AI Architecture</div>
+                <div class="toc-item" onclick="showSection('databases')">Databases & Vectors</div>
+                <div class="toc-item" onclick="showSection('design')">System Design</div>
+                <div class="toc-item" onclick="showSection('pipelines')">Data Pipelines</div>
+                <div class="toc-item" onclick="showSection('prompting')">Prompting & Context</div>
+                <div class="toc-item" onclick="showSection('validation')">Validation</div>
+                <div class="toc-item" onclick="showSection('evaluation')">Evaluation & Drift</div>
+                <div class="toc-item" onclick="showSection('costs')">Cost Optimization</div>
+                <div class="toc-item" onclick="showSection('errors')">Error Handling</div>
+                <div class="toc-item" onclick="showSection('capstone')">Capstone Project</div>
+            </div>
+        </div>
+
+        <div class="sections">
+
+            <!-- INTRODUCTION -->
+            <div id="intro" class="section active">
+                <div class="section-title">Introduction</div>
+                
+                <div class="card success">
+                    <div class="card-title">Why This Guide Exists</div>
+                    <div class="card-content">
+                        You have complex reasoning ability and operational instincts. But AI systems have unique challenges that traditional software engineering doesn't cover. This guide teaches you those specifics so you can build confidently.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">What You'll Learn</div>
+                    <div class="card-content">
+                        <strong>How AI systems actually work:</strong> Why they're stateful, why they fail differently, what makes them scale (or not).<br><br>
+                        <strong>How to build production AI:</strong> Not labs or demos. Real systems that handle edge cases, don't hallucinate at runtime, and cost-optimize from day one.<br><br>
+                        <strong>How to move forward:</strong> Each concept connects to a real skill you'll use building with Claude, n8n, Ruflo, or any AI stack.
+                    </div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-title">This Guide is Practical, Not Theoretical</div>
+                    <div class="card-content">
+                        You'll see code patterns, cost breakdowns, failure modes, and a capstone project you can actually build. Not abstractions.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">How to Read This</div>
+                    <div class="card-content">
+                        Start with Prerequisites. Jump around after. Each section stands alone but connects. Use Ctrl+F to search within this page. Build the capstone as you learn — don't wait until the end.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREREQUISITES -->
+            <div id="prerequisites" class="section">
+                <div class="section-title">Foundational Concepts</div>
+                
+                <div class="card">
+                    <div class="card-title">Latency</div>
+                    <div class="card-content">
+                        How long does one operation take?
+                    </div>
+                    <div class="code-block">Memory lookup: 1 microsecond
+Database query: 10 milliseconds
+Network call: 100 milliseconds
+API to LLM: 2-5 seconds (5000ms)
+
+Rule: Remote is 1000x slower than local.</div>
+                    <div class="key-point">
+                        Why it matters: When you have 100 agents making API calls, latency compounds. Understanding this prevents over-optimizing the wrong thing.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Throughput</div>
+                    <div class="card-content">
+                        How many things can you do per second?
+                    </div>
+                    <div class="code-block">One API call (takes 3 seconds): 0.3 per second
+10 API calls in parallel: 3-4 per second (still takes 3 seconds, but 10 done at once)
+Claude API limit: 10,000 RPM = 166 RPS
+
+Throughput = requests/second you can actually handle.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Consistency</div>
+                    <div class="card-content">
+                        Do all parts of your system see the same data?
+                    </div>
+                    <div class="code-block">Strong: Agent A updates state → Agent B sees it immediately (slow)
+Eventual: Agent A updates → Agent B sees it 100ms later (fast)
+
+AI systems usually use eventual consistency (accept brief staleness).</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Bottleneck</div>
+                    <div class="card-content">
+                        The slowest part. Everything else is irrelevant.
+                    </div>
+                    <div class="code-block">Bottleneck in traditional systems: Database
+Bottleneck in AI systems: LLM API (cost + latency + rate limits)</div>
+                    <div class="key-point">
+                        Find your bottleneck. Optimize that. Everything else is wasted effort.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Amdahl's Law</div>
+                    <div class="card-content">
+                        If 50% of your system is sequential, parallelizing the other 50% only makes it 2x faster maximum.
+                    </div>
+                    <div class="code-block">A (sequential, 10s) → B (parallel, 1s)
+Even if B becomes instant: Still 10 seconds minimum.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Cost vs Performance Tradeoff</div>
+                    <div class="card-content">
+                        Better performance costs more money.
+                    </div>
+                    <div class="code-block">Use Haiku: Fast, cheap, less accurate
+Use Sonnet: Medium speed, medium cost, better accuracy  
+Use Opus: Slow, expensive, best accuracy
+
+Choose based on: What's your bottleneck?</div>
+                </div>
+            </div>
+
+            <!-- AI ARCHITECTURE -->
+            <div id="ai-arch" class="section">
+                <div class="section-title">How AI Systems Differ</div>
+                
+                <div class="card success">
+                    <div class="card-title">Traditional vs AI</div>
+                    <div class="card-content">
+                        <strong>Traditional:</strong> Input → Logic (code) → Output (predictable)<br>
+                        <strong>AI:</strong> Input → Model (learned, probabilistic) → Output (variable)
+                    </div>
+                    <div class="code-block">Traditional: Transfer $100 always results in new balance = old - 100
+AI: "Classify sentiment" might return positive, negative, or hallucinate</div>
+                    <div class="key-point">
+                        This is the core difference. Same input ≠ same output in AI. You must validate everything.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Models Live in Memory</div>
+                    <div class="card-content">
+                        Traditional systems: Code is separate from data. Data is in database.<br>
+                        AI systems: The model IS the logic. Models live in memory (RAM/GPU).
+                    </div>
+                    <div class="code-block">Traditional scaling: Add servers, they all run same code
+AI scaling: Each server needs a model (100GB+) in memory
+Result: You can't just "add more servers"</div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-title">Stateful Design</div>
+                    <div class="card-content">
+                        Traditional web: Stateless. Any server can handle any request.
+                    </div>
+                    <div class="code-block">Request 1: User Alice asks "What's 2+2?" → Server A
+Request 2: Same user → Server B is fine
+
+But in conversational AI:
+Request 1: Alice says "My name is Alice" → Server A stores this in memory
+Request 2: Alice asks "What's my name?" → Must go to Server A (has her memory)</div>
+                    <div class="key-point">
+                        Stateful = coordination overhead. You need session affinity, shared caches, or audit logs.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Multi-Agent Coordination Problem</div>
+                    <div class="card-content">
+                        When agents work together, they must coordinate. This adds complexity.
+                    </div>
+                    <div class="code-block">Bad: Agent A starts work, Agent B doesn't know, Agent C also starts
+Result: Work done 3x (waste)
+
+Good: Shared audit log
+[10:00] Agent A: Starting work X
+[10:01] Agent B reads log: Ah, A is doing X, I'll skip
+(No duplication)</div>
+                    <div class="key-point">
+                        Solutions: Shared audit log, timeout + fallback, batch processing to reduce coordination.
+                    </div>
+                </div>
+            </div>
+
+            <!-- DATABASES -->
+            <div id="databases" class="section">
+                <div class="section-title">Databases & Vector Search</div>
+                
+                <div class="card danger">
+                    <div class="card-title">Why SQL Fails for Semantic Search</div>
+                    <div class="card-content">
+                        You have 1M documents. User asks: "Show me documents similar to this one."
+                    </div>
+                    <div class="code-block">SQL approach:
+  WHERE content LIKE '%keyword%'
+  
+Problem: "dog" ≠ "puppy" to SQL (different strings)
+Solution: Need semantic understanding, not keyword matching</div>
+                </div>
+
+                <div class="card success">
+                    <div class="card-title">What are Embeddings?</div>
+                    <div class="card-content">
+                        Convert text to numbers. Numbers that capture meaning.
+                    </div>
+                    <div class="code-block">"dog" → [0.2, 0.7, -0.1, 0.9, ...]
+"puppy" → [0.21, 0.72, -0.09, 0.88, ...] (similar)
+"car" → [0.9, -0.1, 0.5, -0.2, ...] (different)
+
+Vectors are 1536 dimensions (1536 numbers) typically.</div>
+                    <div class="key-point">
+                        Embeddings enable semantic search. "Find documents similar to this one" becomes a math problem.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Vector Databases</div>
+                    <div class="card-content">
+                        Store and search embeddings fast.
+                    </div>
+                    <div class="code-block">Store: Document → embedding → vector DB
+Search: Query text → embedding → find similar vectors fast
+
+Examples: Pinecone, Weaviate, Qdrant, ChromaDB (local)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">SQL + Vector DB Together</div>
+                    <div class="card-content">
+                        You need both. SQL for structured data, vectors for semantic search.
+                    </div>
+                    <div class="code-block">SQL: Store user ID, metadata, timestamps
+Vector DB: Store document embeddings for search
+Retrieval: Vector DB finds relevant docs → SQL gets user info</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Traditional Database Design Still Matters</div>
+                    <div class="card-content">
+                        Normalization, indexing, query optimization — all still important. Vector DBs supplement, not replace.
+                    </div>
+                    <div class="code-block">Good practice:
+- Normalize structured data (SQL)
+- Index columns you query on
+- Cache frequently accessed data
+- Use vector DB for semantic search
+- Validate outputs before storing</div>
+                </div>
+            </div>
+
+            <!-- SYSTEM DESIGN -->
+            <div id="design" class="section">
+                <div class="section-title">System Design & Scaling</div>
+                
+                <div class="card">
+                    <div class="card-title">Vertical vs Horizontal Scaling</div>
+                    <div class="card-content">
+                        <strong>Vertical:</strong> Bigger machine (more CPU/memory).<br>
+                        <strong>Horizontal:</strong> More machines.
+                    </div>
+                    <div class="code-block">Vertical: Server goes from 8GB → 32GB RAM
+Result: Can hold bigger model in memory. Faster.
+
+Horizontal: 1 server → 10 servers
+Result: Can handle more requests. But coordination gets hard.</div>
+                    <div class="key-point">
+                        For AI: Start vertical (bigger GPU). Only go horizontal when vertical hits hardware limits.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Load Balancing</div>
+                    <div class="card-content">
+                        Distribute requests across servers.
+                    </div>
+                    <div class="code-block">Load Balancer
+  ↓ Routes request to Server A, B, or C
+  ↓ Whichever has capacity</div>
+                    <div class="key-point">
+                        Works for stateless servers. For AI with state, you need sticky sessions (always route user to same server).
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Caching</div>
+                    <div class="card-content">
+                        Store frequently accessed data locally. Avoid repeated API calls.
+                    </div>
+                    <div class="code-block">Same question asked twice:
+Without cache: 2 API calls = $0.02
+With cache: 1 API call + 1 cache hit = $0.01 (50% savings)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Rate Limits & Quotas</div>
+                    <div class="card-content">
+                        APIs have limits. Claude: 10,000 RPM.
+                    </div>
+                    <div class="code-block">If you have 100 agents × 100 calls each = 10,000 calls
+But only 10,000 per MINUTE limit
+Result: Must queue or batch requests</div>
+                </div>
+
+                <div class="card success">
+                    <div class="card-title">Phases of Growth</div>
+                    <div class="card-content">
+                        <strong>Phase 1: Build (MVP)</strong><br>
+                        Goal: Make it work. Focus: Correctness, error handling.
+                        <br><br>
+                        <strong>Phase 2: Optimize</strong><br>
+                        Goal: Handle more load. Focus: Caching, bottleneck fixes, cost reduction.
+                        <br><br>
+                        <strong>Phase 3: Scale</strong><br>
+                        Goal: 10x+ growth. Focus: Distributed systems, multi-machine setup.
+                    </div>
+                    <div class="key-point">
+                        Most systems never reach Phase 3. Optimize Phase 1 aggressively before building for Phase 3.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIPELINES -->
+            <div id="pipelines" class="section">
+                <div class="section-title">Building Data Pipelines</div>
+                
+                <div class="card">
+                    <div class="card-title">What's a Pipeline?</div>
+                    <div class="card-content">
+                        Workflow: Step A → Step B → Step C → Result
+                    </div>
+                    <div class="code-block">Example: Content moderation
+  Step 1: Extract text from document
+  Step 2: Check for toxicity (LLM)
+  Step 3: Flag if toxic, approve if clean
+  Step 4: Store decision + log</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Common Tools</div>
+                    <div class="card-content">
+                        <strong>n8n:</strong> Visual workflow builder. Easy, no code needed for basic flows.<br>
+                        <strong>Python + async:</strong> Custom code. Full control, more work.<br>
+                        <strong>Claude Code:</strong> AI writes the pipeline for you.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Key Pattern: Retry + Fallback</div>
+                    <div class="card-content">
+                        If Step B fails, don't fail the whole pipeline. Retry or use fallback.
+                    </div>
+                    <div class="code-block">Attempt 1: LLM call (fails, timeout)
+Attempt 2: Retry with simpler prompt
+Attempt 3: Use fallback (skip this step, move on)
+
+Never wait forever. Set timeout = 5 seconds.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Logging Everything</div>
+                    <div class="card-content">
+                        Every step writes to audit log. Helps with debugging and compliance.
+                    </div>
+                    <div class="code-block">[10:00:01] Input: "user text"
+[10:00:02] Step 1 complete: "extracted text"
+[10:00:03] Step 2 start: toxicity check
+[10:00:08] Step 2 complete: result = safe
+[10:00:09] Output: approved</div>
+                </div>
+            </div>
+
+            <!-- PROMPTING -->
+            <div id="prompting" class="section">
+                <div class="section-title">Prompting & Context Management</div>
+                
+                <div class="card success">
+                    <div class="card-title">Principle 1: Be Explicit</div>
+                    <div class="card-content">
+                        Don't assume. Tell the model exactly what you want.
+                    </div>
+                    <div class="code-block">Bad: "Summarize this."
+Good: "Summarize in 2-3 sentences. Focus on main idea, not details."</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Principle 2: Give Examples</div>
+                    <div class="card-content">
+                        Few-shot prompting (2-5 examples) is more reliable.
+                    </div>
+                    <div class="code-block">Bad: "Classify sentiment"
+
+Good: "Classify sentiment as positive/negative/neutral.
+Example: 'Great product!' = positive
+Example: 'Waste of money' = negative
+Classify: 'It works okay'"</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Principle 3: Set Constraints</div>
+                    <div class="card-content">
+                        Tell the model what NOT to do.
+                    </div>
+                    <div class="code-block">Good prompt tells model:
+- Output format (JSON, plain text, etc)
+- Length constraints (2-3 sentences, not essays)
+- What NOT to do (avoid hype, no made-up facts)</div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-title">Context Window is Finite</div>
+                    <div class="card-content">
+                        You can fit ~500KB text in 128K tokens. Can't put everything.
+                    </div>
+                    <div class="code-block">Bad: Send entire user history (50KB) every request
+Good: Send only relevant context (2KB)
+
+Token costs: 1M tokens × $0.003 = $3 (expensive)</div>
+                    <div class="key-point">
+                        Minimize context. Be ruthless about what matters for THIS request.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Lost in the Middle Problem</div>
+                    <div class="card-content">
+                        Models ignore info in middle of long context. Critical info goes at start/end.
+                    </div>
+                    <div class="code-block">Put critical instructions: First and last in context
+Put supporting info: Middle (model reads it less)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Chain of Thought</div>
+                    <div class="card-content">
+                        Ask model to show its work. Improves accuracy.
+                    </div>
+                    <div class="code-block">Bad: "Is 17 + 28 = 45?"
+Good: "Let me think step by step. 17 + 28 = ? 
+  10 + 20 = 30
+  7 + 8 = 15
+  Total: 30 + 15 = 45
+  Is 17 + 28 = 45?"
+                    </div>
+                </div>
+            </div>
+
+            <!-- VALIDATION -->
+            <div id="validation" class="section">
+                <div class="section-title">Validation & Reliability</div>
+                
+                <div class="card danger">
+                    <div class="card-title">Core Rule: Never Trust LLM Output</div>
+                    <div class="card-content">
+                        LLMs hallucinate, make mistakes, produce invalid formats. Always validate.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Validation Level 1: Structure</div>
+                    <div class="card-content">
+                        Does output have the right format?
+                    </div>
+                    <div class="code-block">You ask: "Return JSON with {name, age, email}"
+Model returns: "John is 30 and john@example.com"
+Problem: Not JSON. Validation fails. Retry with clearer prompt.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Validation Level 2: Semantics</div>
+                    <div class="card-content">
+                        Is the output logically valid?
+                    </div>
+                    <div class="code-block">You ask: "Is this email valid? true/false"
+Model returns: true
+Check: Valid email format? Domain exists?
+If not: Retry.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Validation Level 3: Reasonableness</div>
+                    <div class="card-content">
+                        Does it make sense?
+                    </div>
+                    <div class="code-block">You ask: "Estimate time in hours"
+Model returns: 10000
+Check: Reasonable? For a 30-minute task, 10000 hours = nonsense.
+Action: Reject, retry.</div>
+                </div>
+
+                <div class="card danger">
+                    <div class="card-title">Retry Strategy</div>
+                    <div class="card-content">
+                        If validation fails, retrying with SAME prompt fails again.
+                    </div>
+                    <div class="code-block">Attempt 1: "Classify sentiment" → Invalid output
+Attempt 2: Same prompt → Still invalid
+Attempt 3: Better: "Return ONLY 'positive', 'negative', or 'neutral'" → Works</div>
+                    <div class="key-point">
+                        After 2-3 retries, stop. Escalate or use fallback. Don't burn tokens.
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVALUATION -->
+            <div id="evaluation" class="section">
+                <div class="section-title">Evaluation & Monitoring</div>
+                
+                <div class="card">
+                    <div class="card-title">Metric 1: Accuracy</div>
+                    <div class="card-content">
+                        What % of outputs are correct?
+                    </div>
+                    <div class="code-block">Test: 100 reviews labeled by humans
+Model correct: 92
+Accuracy: 92%
+
+Target: 90%+ for production. Monitor weekly.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Metric 2: Latency</div>
+                    <div class="card-content">
+                        How long does a request take?
+                    </div>
+                    <div class="code-block">p50 (median): 1.5 seconds
+p95: 3 seconds  
+p99: 5 seconds
+
+Target p95 < 3 seconds for interactive use.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Metric 3: Cost per Request</div>
+                    <div class="card-content">
+                        How much does each request cost?
+                    </div>
+                    <div class="code-block">Average tokens: 1200 (input + output)
+Cost at $0.003/$0.015: $0.0024 per request
+
+1000 requests/day = $2.40/day = $72/month</div>
+                </div>
+
+                <div class="card danger">
+                    <div class="card-title">Drift Detection</div>
+                    <div class="card-content">
+                        Model performance degrades over time. Code doesn't change, but outputs get worse.
+                    </div>
+                    <div class="code-block">Week 1: Accuracy 92%
+Week 2: Accuracy 91%
+Week 3: Accuracy 87%
+Week 4: Accuracy 80%
+
+Detected: Model is drifting. Action: Retrain or adjust prompts.</div>
+                    <div class="key-point">
+                        Monitor accuracy continuously. If it drops >5%, investigate.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Alerting Rules</div>
+                    <div class="card-content">
+                        When to get paged.
+                    </div>
+                    <div class="code-block">Alert if:
+- Accuracy drops >5% in 1 day
+- Latency p95 > 5 seconds
+- Error rate > 1%
+- Cost per request 2x normal
+- Model gives same response to different inputs (broken)</div>
+                </div>
+            </div>
+
+            <!-- COSTS -->
+            <div id="costs" class="section">
+                <div class="section-title">Cost Optimization</div>
+                
+                <div class="card danger">
+                    <div class="card-title">LLM Costs Compound at Scale</div>
+                    <div class="card-content">
+                        You think API calls are cheap. At scale, they're your biggest expense.
+                    </div>
+                    <div class="code-block">Small (100 calls/day):
+  Daily: $0.30
+  Monthly: $9
+
+Medium (1000 calls/day):
+  Daily: $3
+  Monthly: $90
+
+Large (10,000 calls/day):
+  Daily: $30
+  Monthly: $900
+                    </div>
+                    <div class="key-point">
+                        Costs are NOT optional. Design for cost-awareness from day 1.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Strategy 1: Model Routing</div>
+                    <div class="card-content">
+                        Use cheaper models for simple tasks.
+                    </div>
+                    <div class="code-block">Simple (classification): Haiku ($cheap)
+Complex (writing): Sonnet ($medium)  
+Hard (research): Opus ($expensive)
+
+Save 10x on easy work. Splurge on hard work.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Strategy 2: Caching</div>
+                    <div class="card-content">
+                        Same question twice? Cache it.
+                    </div>
+                    <div class="code-block">Request 1: Cache hit = free
+Request 2: Cache hit = free</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Strategy 3: Batching</div>
+                    <div class="card-content">
+                        100 requests at once, not one-by-one.
+                    </div>
+                    <div class="code-block">Sequential: 100 calls
+Batched: 1 batch call (5x faster, cheaper)</div>
+                </div>
+            </div>
+
+            <!-- ERROR HANDLING -->
+            <div id="errors" class="section">
+                <div class="section-title">Error Handling & Resilience</div>
+                
+                <div class="card">
+                    <div class="card-title">Pattern: Retry with Backoff</div>
+                    <div class="card-content">
+                        If request fails, retry. Wait between retries.
+                    </div>
+                    <div class="code-block">Wait 1s → Attempt 2
+Wait 2s → Attempt 3
+Wait 4s → Attempt 4
+(Exponential backoff)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Pattern: Circuit Breaker</div>
+                    <div class="card-content">
+                        If service is down, stop calling it. Wait. Try again.
+                    </div>
+                    <div class="code-block">5 failures → Open circuit
+Wait 30s → Try once (probe)
+If works: Resume. If broken: Open again.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Pattern: Timeout</div>
+                    <div class="card-content">
+                        Don't wait forever. Set a deadline.
+                    </div>
+                    <div class="code-block">Timeout = 5 seconds
+After 5s: Give up, use fallback</div>
+                </div>
+
+                <div class="card success">
+                    <div class="card-title">Graceful Degradation</div>
+                    <div class="card-content">
+                        If something fails, provide reduced functionality.
+                    </div>
+                    <div class="code-block">Perfect: LLM generates answer
+Degraded: Use cached answer  
+Worse: Generic response
+Never: Error to user</div>
+                </div>
+            </div>
+
+            <!-- CAPSTONE -->
+            <div id="capstone" class="section">
+                <div class="section-title">Capstone: Build Document Q&A System</div>
+                
+                <div class="card success">
+                    <div class="card-title">Your First Real Project</div>
+                    <div class="card-content">
+                        Users upload documents, ask questions, get answers from the documents.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Week 1: Core Flow</div>
+                    <div class="card-content">
+                        Goal: Get it working.
+                    </div>
+                    <div class="code-block">Day 1-2: Setup (SQL + vector DB)
+Day 3-4: Upload pipeline (extract text, chunk, embed)
+Day 5: Query pipeline (search similar chunks, LLM answer)
+Day 6-7: Test + document</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Week 2: Make it Reliable</div>
+                    <div class="card-content">
+                        Add robustness.
+                    </div>
+                    <div class="code-block">Add validation, retry logic, timeouts, logging, monitoring</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Week 3: Optimize & Cost</div>
+                    <div class="card-content">
+                        Cut costs and improve speed.
+                    </div>
+                    <div class="code-block">Cache queries, use Haiku, batch embeddings, monitor cost</div>
+                </div>
+
+                <div class="card success">
+                    <div class="card-title">What You've Built</div>
+                    <div class="card-content">
+                        ✓ Store knowledge (vector DB)<br>
+                        ✓ Retrieve info (semantic search)<br>
+                        ✓ Generate answers (LLM)<br>
+                        ✓ Validate quality (error handling)<br>
+                        ✓ Monitor health (metrics)<br>
+                        ✓ Optimize cost (routing, caching)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Next: Scale This Pattern</div>
+                    <div class="card-content">
+                        This works for: content moderation, chatbots, code analysis, research synthesis, any AI system.
+                    </div>
+                    <div class="key-point">
+                        Build the capstone. Understand it. Then adapt it for your use case.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>Complete AI Systems Learning Guide</p>
+            <p style="margin-top: 8px; font-size: 11px;">Use Ctrl+F to search. Build the capstone as you learn.</p>
+        </div>
+    </div>
+
+    <button class="back-to-top" onclick="document.querySelector('.toc').scrollIntoView({behavior: 'smooth'})">↑ Top</button>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
